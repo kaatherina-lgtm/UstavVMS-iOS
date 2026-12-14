@@ -183,6 +183,8 @@ struct HomeView: View {
             FlashcardsView()
         case 3:
             WordPracticeView()
+        case 4:
+            KnowledgeCheckView()
         case 5:
             TestView()
         default:
