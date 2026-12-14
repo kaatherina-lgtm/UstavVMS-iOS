@@ -1,4 +1,6 @@
+
 import SwiftUI
+
 @main
 struct UstavVMSApp: App {
     var body: some Scene {
@@ -7,8 +9,6 @@ struct UstavVMSApp: App {
         }
     }
 }
-
-// MARK: - Цветовая палитра
 
 enum Theme {
     static let dark = Color(red: 0.15, green: 0.025, blue: 0.055)
@@ -20,8 +20,6 @@ enum Theme {
     static let line = Color(red: 0.82, green: 0.67, blue: 0.65)
     static let muted = Color(red: 0.55, green: 0.40, blue: 0.42)
 }
-
-// MARK: - Навигация
 
 struct ContentView: View {
     @State private var selectedTab = 0
@@ -56,10 +54,7 @@ struct ContentView: View {
     }
 }
 
-// MARK: - Главный экран
-
 struct HomeView: View {
-
     let sections = [
         ("Консультация 1", "Основные понятия и определения", "book.closed.fill"),
         ("Консультация 2", "Новые понятия и задачи Профсоюза", "books.vertical.fill"),
@@ -73,8 +68,6 @@ struct HomeView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-
-                    // Верхняя панель
                     VStack(alignment: .leading, spacing: 13) {
                         Text("УЧЕБНОЕ ПРОСТРАНСТВО")
                             .font(.system(size: 10, weight: .bold))
@@ -90,7 +83,7 @@ struct HomeView: View {
                             .frame(width: 65, height: 3)
 
                         Text("Подготовка к «Времени молодых»")
-                            .font(.system(size: 14, weight: .medium))
+                            .font(.system(size: 14))
                             .foregroundStyle(Theme.cream)
 
                         Text("ИЗУЧАЙ · ЗАПОМИНАЙ · ПРОВЕРЯЙ")
@@ -103,17 +96,13 @@ struct HomeView: View {
                     .background(Theme.wine)
                     .clipShape(RoundedRectangle(cornerRadius: 22))
 
-                    // Прогресс
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
                             Text("ТВОЁ ОБУЧЕНИЕ")
                                 .font(.system(size: 11, weight: .bold))
                                 .tracking(1.5)
-
                             Spacer()
-
                             Text("0%")
-                                .font(.system(size: 13, weight: .bold))
                                 .foregroundStyle(Theme.red)
                         }
 
@@ -128,31 +117,15 @@ struct HomeView: View {
                     .background(.white)
                     .clipShape(RoundedRectangle(cornerRadius: 15))
 
-                    // Разделы
-                    HStack {
-                        Text("РАЗДЕЛЫ ОБУЧЕНИЯ")
-                            .font(.system(size: 11, weight: .bold))
-                            .tracking(1.5)
+                    Text("РАЗДЕЛЫ ОБУЧЕНИЯ")
+                        .font(.system(size: 11, weight: .bold))
+                        .tracking(1.5)
 
-                        Spacer()
-
-                        Text("ВЫБЕРИ РАЗДЕЛ")
-                            .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(Theme.muted)
-                    }
-
-                    LazyVGrid(
-                        columns: [
-                            GridItem(.flexible()),
-                            GridItem(.flexible())
-                        ],
-                        spacing: 12
-                    ) {
-                        ForEach(
-                            Array(sections.enumerated()),
-                            id: \.offset
-                        ) { index, item in
-
+                    LazyVGrid(columns: [
+                        GridItem(.flexible()),
+                        GridItem(.flexible())
+                    ], spacing: 12) {
+                        ForEach(Array(sections.enumerated()), id: \.offset) { index, item in
                             NavigationLink {
                                 destination(for: index, title: item.0)
                             } label: {
@@ -162,11 +135,7 @@ struct HomeView: View {
                                         .foregroundStyle(Theme.red)
 
                                     Text(item.0)
-                                        .font(.system(
-                                            size: 15,
-                                            weight: .bold,
-                                            design: .serif
-                                        ))
+                                        .font(.system(size: 15, weight: .bold, design: .serif))
                                         .foregroundStyle(Theme.wine)
 
                                     Text(item.1)
@@ -181,23 +150,12 @@ struct HomeView: View {
                                         .foregroundStyle(Theme.red)
                                 }
                                 .padding(15)
-                                .frame(
-                                    maxWidth: .infinity,
-                                    minHeight: 145,
-                                    alignment: .leading
-                                )
-                                .background(
-                                    index.isMultiple(of: 2)
-                                    ? Theme.rose
-                                    : Theme.cream
-                                )
+                                .frame(maxWidth: .infinity, minHeight: 145, alignment: .leading)
+                                .background(index.isMultiple(of: 2) ? Theme.rose : Theme.cream)
                                 .clipShape(RoundedRectangle(cornerRadius: 15))
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 15)
-                                        .stroke(
-                                            Theme.red.opacity(0.2),
-                                            lineWidth: 1
-                                        )
+                                        .stroke(Theme.red.opacity(0.2), lineWidth: 1)
                                 }
                             }
                             .buttonStyle(.plain)
@@ -214,6 +172,8 @@ struct HomeView: View {
     @ViewBuilder
     private func destination(for index: Int, title: String) -> some View {
         switch index {
+        case 1:
+            ConsultationView()
         case 3:
             WordPracticeView()
         default:
@@ -221,8 +181,6 @@ struct HomeView: View {
         }
     }
 }
-
-// MARK: - Заглушки разделов
 
 struct SectionPlaceholder: View {
     let title: String
@@ -233,7 +191,7 @@ struct SectionPlaceholder: View {
                 .font(.largeTitle.bold())
                 .foregroundStyle(Theme.wine)
 
-            Text("Раздел готовится к наполнению материалами.")
+            Text("Раздел готовится к наполнению.")
                 .foregroundStyle(Theme.muted)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
