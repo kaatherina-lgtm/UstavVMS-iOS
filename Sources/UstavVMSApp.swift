@@ -101,9 +101,7 @@ struct HomeView: View {
                             Text("ТВОЁ ОБУЧЕНИЕ")
                                 .font(.system(size: 11, weight: .bold))
                                 .tracking(1.5)
-
                             Spacer()
-
                             Text("0%")
                                 .foregroundStyle(Theme.red)
                         }
@@ -130,11 +128,7 @@ struct HomeView: View {
                         ],
                         spacing: 12
                     ) {
-                        ForEach(
-                            Array(sections.enumerated()),
-                            id: \.offset
-                        ) { index, item in
-
+                        ForEach(Array(sections.enumerated()), id: \.offset) { index, item in
                             NavigationLink {
                                 destination(for: index, title: item.0)
                             } label: {
@@ -144,11 +138,7 @@ struct HomeView: View {
                                         .foregroundStyle(Theme.red)
 
                                     Text(item.0)
-                                        .font(.system(
-                                            size: 15,
-                                            weight: .bold,
-                                            design: .serif
-                                        ))
+                                        .font(.system(size: 15, weight: .bold, design: .serif))
                                         .foregroundStyle(Theme.wine)
 
                                     Text(item.1)
@@ -163,23 +153,12 @@ struct HomeView: View {
                                         .foregroundStyle(Theme.red)
                                 }
                                 .padding(15)
-                                .frame(
-                                    maxWidth: .infinity,
-                                    minHeight: 145,
-                                    alignment: .leading
-                                )
-                                .background(
-                                    index.isMultiple(of: 2)
-                                        ? Theme.rose
-                                        : Theme.cream
-                                )
+                                .frame(maxWidth: .infinity, minHeight: 145, alignment: .leading)
+                                .background(index.isMultiple(of: 2) ? Theme.rose : Theme.cream)
                                 .clipShape(RoundedRectangle(cornerRadius: 15))
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 15)
-                                        .stroke(
-                                            Theme.red.opacity(0.2),
-                                            lineWidth: 1
-                                        )
+                                        .stroke(Theme.red.opacity(0.2), lineWidth: 1)
                                 }
                             }
                             .buttonStyle(.plain)
@@ -194,20 +173,16 @@ struct HomeView: View {
     }
 
     @ViewBuilder
-    private func destination(
-        for index: Int,
-        title: String
-    ) -> some View {
+    private func destination(for index: Int, title: String) -> some View {
         switch index {
         case 0:
             Consultation1View()
-
         case 1:
             ConsultationView()
-
+        case 2:
+            FlashcardsView()
         case 3:
             WordPracticeView()
-
         default:
             SectionPlaceholder(title: title)
         }
