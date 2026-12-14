@@ -9,7 +9,7 @@ struct KnowledgeCheckQuestion: Identifiable {
     let explanation: String
 }
 
-struct MatchPair: Identifiable {
+struct KnowledgeMatchPair: Identifiable {
     let id = UUID()
     let term: String
     let definition: String
@@ -34,7 +34,9 @@ struct KnowledgeCheckView: View {
     @State private var mistakes = 0
     @State private var started = false
     @State private var finished = false
+
     @State private var matchingAnswers: [String: String] = [:]
+    @State private var matchingOptions: [String] = []
     @State private var matchingChecked = false
 
     private let first: [KnowledgeCheckQuestion] = [
@@ -50,7 +52,7 @@ struct KnowledgeCheckView: View {
             explanation: "ОППО — объединённая первичная профсоюзная организация."
         ),
         .init(
-            text: "Какие организации входят в структуру Профсоюза? Выбери все правильные ответы.",
+            text: "Какие организации входят в структуру Профсоюза?",
             options: [
                 "Первичные профсоюзные организации",
                 "Объединённые первичные профсоюзные организации",
@@ -76,7 +78,7 @@ struct KnowledgeCheckView: View {
             explanation: "Это полномочие Центрального комитета Профсоюза."
         ),
         .init(
-            text: "Какими могут быть территориальные организации? Выбери все правильные ответы.",
+            text: "Какими могут быть территориальные организации?",
             options: [
                 "Дорожными",
                 "Межрегиональными",
@@ -102,7 +104,29 @@ struct KnowledgeCheckView: View {
             explanation: "Цеховая организация и профсоюзная группа являются структурными подразделениями ППО."
         ),
         .init(
-            text: "Какой срок установлен для постановки на профсоюзный учёт после поступления на работу или учёбу?",
+            text: "Какой символикой обладает Профсоюз?",
+            options: [
+                "Гимном и гербом",
+                "Флагом и эмблемой",
+                "Только гербом",
+                "Флагом и гимном"
+            ],
+            answers: ["Флагом и эмблемой"],
+            explanation: "Профсоюз обладает своей символикой: флагом и эмблемой."
+        ),
+        .init(
+            text: "Какой возраст указан в изученном материале для вступления в Профсоюз?",
+            options: [
+                "16 лет",
+                "18 лет",
+                "14 лет",
+                "21 год"
+            ],
+            answers: ["14 лет"],
+            explanation: "В ранее изученном материале указан возраст 14 лет."
+        ),
+        .init(
+            text: "В течение какого срока необходимо встать на профсоюзный учёт после поступления на работу или учёбу?",
             options: [
                 "5 дней",
                 "10 дней",
@@ -110,96 +134,37 @@ struct KnowledgeCheckView: View {
                 "30 дней"
             ],
             answers: ["10 дней"],
-            explanation: "В изученном материале указан срок 10 дней."
+            explanation: "В ранее изученном материале указан срок 10 дней."
         )
     ]
 
-    private let second: [KnowledgeCheckQuestion] = [
+    private let matchingPairs: [KnowledgeMatchPair] = [
         .init(
-            text: "Что такое пленум?",
-            options: [
-                "Выборы председателя",
-                "Заседание комитета территориальной организации или ЦК Профсоюза",
-                "Собрание всех членов Профсоюза",
-                "Проверка финансов"
-            ],
-            answers: ["Заседание комитета территориальной организации или ЦК Профсоюза"],
-            explanation: "Пленум — заседание комитета территориальной организации Профсоюза или Центрального комитета Профсоюза."
-        ),
-        .init(
-            text: "Какой орган контролирует финансово-хозяйственную деятельность организации?",
-            options: [
-                "Мандатная комиссия",
-                "Президиум",
-                "Контрольно-ревизионная комиссия",
-                "Координационный совет"
-            ],
-            answers: ["Контрольно-ревизионная комиссия"],
-            explanation: "Контрольно-ревизионная комиссия осуществляет контроль финансово-хозяйственной деятельности."
-        ),
-        .init(
-            text: "Для чего создаётся мандатная комиссия?",
-            options: [
-                "Для проверки взносов",
-                "Для проверки полномочий делегатов",
-                "Для назначения председателя",
-                "Для создания ППО"
-            ],
-            answers: ["Для проверки полномочий делегатов"],
-            explanation: "Мандатная комиссия проверяет полномочия делегатов."
-        ),
-        .init(
-            text: "Что такое профсоюзное обслуживание?",
-            options: [
-                "Выплата заработной платы",
-                "Реализация уставных полномочий вышестоящими организациями",
-                "Приём новых студентов",
-                "Проведение выборов"
-            ],
-            answers: ["Реализация уставных полномочий вышестоящими организациями"],
-            explanation: "Это реализация уставных полномочий вышестоящими организациями в профсоюзных организациях."
-        ),
-        .init(
-            text: "Что означает прямое подчинение?",
-            options: [
-                "Подчинение работодателю",
-                "Непосредственное руководство без дополнительных звеньев",
-                "Подчинение только председателю ППО",
-                "Отсутствие руководства"
-            ],
-            answers: ["Непосредственное руководство без дополнительных звеньев"],
-            explanation: "Прямое подчинение означает непосредственное руководство организацией и её выборными органами."
-        ),
-        .init(
-            text: "Кто утверждает Порядок взаимодействия и разграничения функций между организациями Профсоюза?",
-            options: [
-                "Мандатная комиссия",
-                "Председатель ППО",
-                "Центральный комитет Профсоюза",
-                "Работодатель"
-            ],
-            answers: ["Центральный комитет Профсоюза"],
-            explanation: "Порядок утверждается Центральным комитетом Профсоюза."
-        )
-    ]
-
-    private let matchingPairs: [MatchPair] = [
-        MatchPair(
             term: "Пленум",
             definition: "Заседание комитета территориальной организации или ЦК Профсоюза"
         ),
-        MatchPair(
+        .init(
             term: "Мандатная комиссия",
             definition: "Проверка полномочий делегатов"
         ),
-        MatchPair(
+        .init(
             term: "Контрольно-ревизионная комиссия",
             definition: "Контроль финансово-хозяйственной деятельности"
+        ),
+        .init(
+            term: "Профсоюзное обслуживание",
+            definition: "Реализация уставных полномочий вышестоящими организациями"
+        ),
+        .init(
+            term: "Профсоюзная символика",
+            definition: "Флаг и эмблема"
         )
     ]
 
-    private var matchingOptions: [String] {
-        matchingPairs.map(\.definition).shuffled()
+    private var matchingScore: Int {
+        matchingPairs.filter {
+            matchingAnswers[$0.term] == $0.definition
+        }.count
     }
 
     var body: some View {
@@ -326,7 +291,7 @@ struct KnowledgeCheckView: View {
             Text(
                 questions[current].answers.count > 1
                 ? "ВЫБЕРИ ВСЕ ПРАВИЛЬНЫЕ ОТВЕТЫ"
-                : "ВЫБЕРИ ОДИН ПРАВИЛЬНЫЙ ОТВЕТ"
+                : "ВЫБЕРИ ПРАВИЛЬНЫЙ ОТВЕТ"
             )
             .font(.system(size: 10, weight: .bold))
             .tracking(1)
@@ -337,8 +302,12 @@ struct KnowledgeCheckView: View {
                     toggle(option)
                 } label: {
                     HStack {
-                        Image(systemName: selected.contains(option) ? "checkmark.square.fill" : "square")
-                            .foregroundStyle(optionColor(option))
+                        Image(
+                            systemName: selected.contains(option)
+                            ? "checkmark.square.fill"
+                            : "square"
+                        )
+                        .foregroundStyle(optionColor(option))
 
                         Text(option)
                             .multilineTextAlignment(.leading)
@@ -387,15 +356,17 @@ struct KnowledgeCheckView: View {
 
     private var feedbackView: some View {
         VStack(spacing: 12) {
-            Text(selected == questions[current].answers ? "😻" : "😾")
+            let isCorrect = selected == questions[current].answers
+
+            Text(isCorrect ? "😻" : "😾")
                 .font(.system(size: 53))
 
-            Text(selected == questions[current].answers ? "ПРАВИЛЬНО!" : "ЕСТЬ ОШИБКИ!")
+            Text(isCorrect ? "ПРАВИЛЬНО!" : "ЕСТЬ ОШИБКИ!")
                 .font(.headline)
                 .foregroundStyle(Theme.wine)
 
-            if selected != questions[current].answers {
-                Text("Правильный ответ:")
+            if !isCorrect {
+                Text("Правильные ответы:")
                     .font(.system(size: 12, weight: .bold))
 
                 ForEach(Array(questions[current].answers).sorted(), id: \.self) { answer in
@@ -410,7 +381,11 @@ struct KnowledgeCheckView: View {
                 .foregroundStyle(Theme.muted)
                 .multilineTextAlignment(.center)
 
-            Button(current == questions.count - 1 ? "ЗАВЕРШИТЬ" : "СЛЕДУЮЩЕЕ ЗАДАНИЕ") {
+            Button(
+                current == questions.count - 1
+                ? "ЗАВЕРШИТЬ"
+                : "СЛЕДУЮЩЕЕ ЗАДАНИЕ"
+            ) {
                 nextQuestion()
             }
             .font(.system(size: 11, weight: .bold))
@@ -444,12 +419,17 @@ struct KnowledgeCheckView: View {
                     Picker(
                         "Определение",
                         selection: Binding(
-                            get: { matchingAnswers[pair.term] ?? "" },
-                            set: { matchingAnswers[pair.term] = $0 }
+                            get: {
+                                matchingAnswers[pair.term] ?? ""
+                            },
+                            set: {
+                                matchingAnswers[pair.term] = $0
+                            }
                         )
                     ) {
                         Text("Выбрать определение").tag("")
-                        ForEach(matchingPairs.map(\.definition), id: \.self) { definition in
+
+                        ForEach(matchingOptions, id: \.self) { definition in
                             Text(definition).tag(definition)
                         }
                     }
@@ -479,6 +459,7 @@ struct KnowledgeCheckView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(pair.term)
                                 .font(.system(size: 12, weight: .bold))
+
                             Text(pair.definition)
                                 .font(.system(size: 11))
                                 .foregroundStyle(Theme.muted)
@@ -503,15 +484,15 @@ struct KnowledgeCheckView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 14))
             } else {
                 Button("ПРОВЕРИТЬ СОПОСТАВЛЕНИЕ") {
-                    checkMatching()
+                    matchingChecked = true
                 }
                 .font(.system(size: 11, weight: .bold))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
                 .padding(15)
-                .background(matchingAnswers.count == matchingPairs.count && matchingAnswers.values.allSatisfy { !$0.isEmpty } ? Theme.wine : Theme.muted)
+                .background(canCheckMatching ? Theme.wine : Theme.muted)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
-                .disabled(matchingAnswers.count != matchingPairs.count || !matchingPairs.allSatisfy { !(matchingAnswers[$0.term] ?? "").isEmpty })
+                .disabled(!canCheckMatching)
             }
         }
         .padding(17)
@@ -519,10 +500,10 @@ struct KnowledgeCheckView: View {
         .clipShape(RoundedRectangle(cornerRadius: 17))
     }
 
-    private var matchingScore: Int {
-        matchingPairs.filter {
-            matchingAnswers[$0.term] == $0.definition
-        }.count
+    private var canCheckMatching: Bool {
+        matchingPairs.allSatisfy {
+            !(matchingAnswers[$0.term] ?? "").isEmpty
+        }
     }
 
     private var resultView: some View {
@@ -575,16 +556,59 @@ struct KnowledgeCheckView: View {
         selected = []
         checked = false
         matchingAnswers = [:]
+        matchingOptions = matchingPairs.map(\.definition).shuffled()
         matchingChecked = false
         finished = false
 
         switch item {
         case .consultation1:
-            questions = first.shuffled()
+            questions = first.shuffled().map { question in
+                KnowledgeCheckQuestion(
+                    text: question.text,
+                    options: question.options.shuffled(),
+                    answers: question.answers,
+                    explanation: question.explanation
+                )
+            }
+
         case .consultation2:
-            questions = second.shuffled()
+            questions = Consultation2QuestionBank.shuffledQuestions().map {
+                KnowledgeCheckQuestion(
+                    text: $0.text,
+                    options: $0.options,
+                    answers: [$0.answer],
+                    explanation: $0.explanation
+                )
+            }
+
         case .mixed:
-            questions = (first + second).shuffled()
+            let firstQuestions = first.map { question in
+                KnowledgeCheckQuestion(
+                    text: question.text,
+                    options: question.options,
+                    answers: question.answers,
+                    explanation: question.explanation
+                )
+            }
+
+            let secondQuestions = Consultation2QuestionBank.questions.map {
+                KnowledgeCheckQuestion(
+                    text: $0.text,
+                    options: $0.options,
+                    answers: [$0.answer],
+                    explanation: $0.explanation
+                )
+            }
+
+            questions = (firstQuestions + secondQuestions).shuffled().map {
+                KnowledgeCheckQuestion(
+                    text: $0.text,
+                    options: $0.options.shuffled(),
+                    answers: $0.answers,
+                    explanation: $0.explanation
+                )
+            }
+
         case .matching:
             questions = []
         }
@@ -625,10 +649,6 @@ struct KnowledgeCheckView: View {
         } else {
             finished = true
         }
-    }
-
-    private func checkMatching() {
-        matchingChecked = true
     }
 
     private func optionColor(_ option: String) -> Color {
@@ -672,10 +692,14 @@ struct KnowledgeCheckView: View {
 
     private func description(for item: KnowledgeCheckMode) -> String {
         switch item {
-        case .consultation1: return "Вопросы по первой консультации"
-        case .consultation2: return "Вопросы по второй консультации"
-        case .mixed: return "Все изученные темы вперемешку"
-        case .matching: return "Соедини понятия и определения"
+        case .consultation1:
+            return "Вопросы по первой консультации"
+        case .consultation2:
+            return "Вся база второй консультации"
+        case .mixed:
+            return "Материал обеих консультаций вперемешку"
+        case .matching:
+            return "Соедини понятия и определения"
         }
     }
 }
