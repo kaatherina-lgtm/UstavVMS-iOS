@@ -61,7 +61,8 @@ struct HomeView: View {
         ("Заучивание", "Карточки и повторение", "brain.head.profile"),
         ("Вставить слово", "Ответ строго одним словом", "text.cursor"),
         ("Проверка знаний", "Интерактивные упражнения", "checkmark.seal"),
-        ("Тестирование", "Проверь свои знания", "doc.text.magnifyingglass")
+        ("Тестирование", "Проверь свои знания", "doc.text.magnifyingglass"),
+        ("Задачи и ситуации", "Применяй знания на практике", "lightbulb.fill")
     ]
 
     var body: some View {
@@ -187,6 +188,8 @@ struct HomeView: View {
             KnowledgeCheckView()
         case 5:
             TestView()
+        case 6:
+            TasksView()
         default:
             SectionPlaceholder(title: title)
         }
